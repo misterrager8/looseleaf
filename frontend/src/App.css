@@ -1,9 +1,8 @@
 .sidebar,
 .main,
 .editor-half,
-.topbar {
+.editor-top {
   border: 0.5px solid;
-  /* padding: 10px; */
 }
 
 .body {
@@ -23,15 +22,13 @@
   width: 80%;
 }
 
-.topbar {
-  height: 50px;
-  width: 100%;
-  display: none;
-}
-
 .editor {
   display: flex;
-  height: 100%;
+  height: 92.5%;
+}
+
+.editor-top {
+  height: 7.5%;
 }
 
 .editor-half {
@@ -40,11 +37,17 @@
   padding: 20px;
 }
 
-@media screen and (max-width: 1000px) {
-  .topbar {
-    display: block;
-  }
+.textarea {
+  height: 100%;
+  width: 100%;
+  resize: none;
+  background-color: inherit;
+  color: inherit;
+  outline: none;
+  border: 0;
+}
 
+@media screen and (max-width: 1000px) {
   .sidebar {
     display: none;
   }
