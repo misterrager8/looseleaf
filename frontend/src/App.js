@@ -4,7 +4,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 import "./App.css";
 import Display from "./Display";
-import MultiProvider from "./context";
+import MultiProvider from "./Context";
 
 function App() {
   return (
