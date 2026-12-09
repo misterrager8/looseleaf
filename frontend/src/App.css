@@ -1,17 +1,33 @@
+@import "./colors.css";
+
 .sidebar,
 .main,
 .editor-half,
 .editor-top {
-  border: 0.5px solid;
+  /* border: 0.5px solid; */
+  padding: 10px;
 }
 
 .body {
   height: 100vh;
   width: 100vw;
   display: flex;
-  background-color: #232323;
-  color: #c3c3c3;
+  background-color: var(--primary-bg);
+  color: var(--primary-txt);
   overflow-y: hidden;
+}
+
+.btn {
+  background-color: transparent;
+  color: var(--btn-color);
+  border-color: var(--btn-color);
+  letter-spacing: 2px;
+}
+
+.btn:hover,
+.btn.active {
+  background-color: var(--btn-color);
+  color: var(--btn-hover-txt);
 }
 
 .sidebar {

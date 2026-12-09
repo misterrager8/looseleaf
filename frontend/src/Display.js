@@ -1,9 +1,24 @@
+import { useEffect, useState } from "react";
+import Button from "./components/atoms/Button";
+
 export default function Display() {
+  const [theme, setTheme] = useState(
+    localStorage.getItem("looseleaf-theme") || "light",
+  );
+
+  useEffect(() => {
+    localStorage.setItem("looseleaf-theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   return (
     <div className="body">
       <div className="sidebar">
-        <div className="d-flex h-100">
-          <div className="m-auto">Sidebar</div>
+        <div className="">
+          <Button
+            icon={"bi:" + (theme === "light" ? "moon" : "sun") + "-fill"}
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+          />
         </div>
       </div>
       <div className="main">
