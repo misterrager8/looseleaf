@@ -38,6 +38,19 @@
   width: 80%;
 }
 
+.note-item {
+  border-radius: 5px;
+  padding: 2px 10px;
+  margin: 1px;
+  cursor: pointer;
+}
+
+.note-item.active,
+.note-item:hover {
+  background-color: var(--btn-color);
+  color: var(--btn-hover-txt);
+}
+
 .editor {
   display: flex;
   height: 92.5%;
