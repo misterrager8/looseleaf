@@ -30,6 +30,14 @@
   color: var(--btn-hover-txt);
 }
 
+.badge-custom {
+  border: 0.5px solid var(--btn-color);
+  color: var(--btn-color);
+  border-radius: 7px;
+  padding: 1px 10px;
+  font-size: small;
+}
+
 .sidebar {
   width: 20%;
 }
@@ -43,12 +51,35 @@
   padding: 2px 10px;
   margin: 1px;
   cursor: pointer;
+  padding: 10px 15px;
 }
 
 .note-item.active,
 .note-item:hover {
   background-color: var(--btn-color);
   color: var(--btn-hover-txt);
+}
+
+.note-item.active .badge-custom,
+.note-item:hover .badge-custom {
+  background-color: var(--btn-color);
+  color: var(--btn-hover-txt);
+  border-color: var(--btn-hover-txt);
+}
+
+.btn.orange {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.btn.orange:hover,
+.btn.orange.active {
+  background-color: var(--orange);
+  color: var(--btn-hover-txt);
+}
+
+.show-on-mobile {
+  display: none;
 }
 
 .editor {
@@ -76,6 +107,17 @@
   border: 0;
 }
 
+::-webkit-scrollbar {
+  background-color: transparent;
+  width: 2px;
+  height: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--btn-color);
+  cursor: pointer;
+}
+
 @media screen and (max-width: 1000px) {
   .sidebar {
     display: none;
@@ -83,5 +125,9 @@
 
   .main {
     width: 100%;
+  }
+
+  .show-on-mobile {
+    display: unset;
   }
 }

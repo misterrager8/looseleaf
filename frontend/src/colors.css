@@ -5,6 +5,8 @@ html[data-theme="light"] {
 
   --secondary-color: #afabab;
 
+  --orange: #d03f22;
+
   --btn-color: #3c3cc4;
   --btn-hover-txt: #cccccc;
 }
