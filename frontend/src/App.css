@@ -8,6 +8,10 @@
   padding: 10px;
 }
 
+* {
+  /* border: 0.5px solid; */
+}
+
 .body {
   height: 100vh;
   width: 100vw;
@@ -116,6 +120,18 @@
 ::-webkit-scrollbar-thumb {
   background-color: var(--btn-color);
   cursor: pointer;
+}
+
+.input-custom {
+  background-color: transparent;
+  color: inherit;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+}
+
+.input-custom.lg {
+  font-size: 2rem;
 }
 
 @media screen and (max-width: 1000px) {

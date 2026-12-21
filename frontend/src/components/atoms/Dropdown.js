@@ -13,7 +13,7 @@ export default function Dropdown({
   return (
     <>
       <a
-        style={{ maxWidth: "135px" }}
+        // style={{ maxWidth: "135px" }}
         data-bs-target={"#" + target}
         data-bs-toggle="dropdown"
         className={

@@ -3,6 +3,7 @@ import Button from "./components/atoms/Button";
 import { MultiContext } from "./Context";
 import markdownit from "markdown-it";
 import Dropdown from "./components/atoms/Dropdown";
+import Input from "./components/atoms/Input";
 
 export default function Display() {
   const {
@@ -17,6 +18,9 @@ export default function Display() {
     localStorage.getItem("looseleaf-theme") || "light",
   );
 
+  const [name, setName] = useState("");
+  const onChangeName = (e) => setName(e.target.value);
+
   const [content, setContent] = useState("");
   const onChangeContent = (e) => setContent(e.target.value);
 
@@ -27,6 +31,7 @@ export default function Display() {
 
   useEffect(() => {
     setContent(selectedNote?.content || "");
+    setName(selectedNote?.name || "");
   }, [selectedNote]);
 
   useEffect(() => {
@@ -61,15 +66,10 @@ export default function Display() {
       {selectedNote && (
         <div className="main">
           <div className="editor-top d-flex justify-content-between align-items-center">
-            <div className="h3">{selectedNote?.name}</div>
+            <Input className="lg w-25" value={name} onChange={onChangeName} />
             <div className="d-flex gap-1">
               {selectedNote?.content !== content && (
-                <Button
-                  className="orange"
-                  active
-                  // className={selectedNote?.content === content ? "invisible" : ""}
-                  icon="bi:floppy"
-                />
+                <Button className="orange" active icon="bi:floppy" />
               )}
               <div className="show-on-mobile">
                 <Button
@@ -80,7 +80,7 @@ export default function Display() {
                   text={selectedFolder}
                   target="select-folder"
                   icon="bi:folder"></Dropdown>
-                <Dropdown
+                {/* <Dropdown
                   text={selectedNote?.name}
                   target="select-note"
                   icon="bi:pencil">
@@ -100,15 +100,18 @@ export default function Display() {
                       </div>
                     </div>
                   ))}
-                </Dropdown>
+                </Dropdown> */}
               </div>
             </div>
           </div>
+          <Dropdown
+            target="change-folder"
+            icon="bi:folder"
+            text={selectedNote?.folder || "No Folder"}></Dropdown>
           <div className="editor">
             <div className="editor-half">
               <div
                 style={{
-                  // fontSize: `${multiCtx.fontSize}rem`,
                   height: "100%",
                   overflow: "auto",
                 }}

@@ -17,7 +17,7 @@ export default function Input({
       autoComplete="off"
       value={value}
       onChange={onChange}
-      className={className + " form-control" + (border ? "" : " border-0")}
+      className={className + " input-custom" + (border ? "" : " border-0")}
     />
   );
 }
